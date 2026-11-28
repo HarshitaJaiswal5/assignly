@@ -18,6 +18,11 @@ export interface UploadAssignmentFormData {
   deliveryLongitude: number | null;
 }
 
+export interface UploadAssignmentFiles {
+  questionsFile: File | null;
+  referenceFile: File | null;
+}
+
 export interface CreateAssignmentPayload {
   title: string;
   description: string;
@@ -39,3 +44,4 @@ export interface CreateAssignmentResponse {
   message: string;
   data: Assignment.AssignmentDetails;
 }
+
