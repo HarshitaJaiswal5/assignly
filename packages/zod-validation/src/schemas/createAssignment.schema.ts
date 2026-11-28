@@ -10,8 +10,8 @@ export const createAssignmentSchema = z.object({
   amount: z.coerce.number().positive(),
   deliveryDate: z.coerce.date(),
   deliveryAddress: z.string().trim().min(3),
-  deliveryLatitude: z.number().min(-90).max(90),
-  deliveryLongitude: z.number().min(-180).max(180),
+  deliveryLatitude: z.number().min(-90).max(90).optional(),
+  deliveryLongitude: z.number().min(-180).max(180).optional(),
   additionalStationary: z.array(z.string()).optional(),
   additionalStationaryAmount: z.coerce.number().nonnegative().optional(),
 });
