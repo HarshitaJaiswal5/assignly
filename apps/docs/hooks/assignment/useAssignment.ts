@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import type { GigFilters } from '@/types/gigFilters.types';
 import { gigService } from '@/services/assignmentService';
+import { PostedFilter, PostedGigsData } from '@/types/postedGigs.types';
 
 export const useGigs = (filters: GigFilters) => {
   return useQuery({
@@ -19,10 +20,10 @@ export const useGigDetails = (gigId: string) => {
   });
 };
 
-export const usePostedAssignments = () => {
-  return useQuery({
-    queryKey: ['my-assignments', 'posted'],
-    queryFn: () => gigService.getPostedAssignments(),
+export const usePostedAssignments = (status: PostedFilter = 'ALL') => {
+  return useQuery<PostedGigsData>({
+    queryKey: ['my-assignments', 'posted', status],
+    queryFn: () => gigService.getPostedAssignments(status),
     staleTime: 30 * 1000,
   });
 };
@@ -33,4 +34,4 @@ export const useRequestedAssignments = () => {
     queryFn: () => gigService.getRequestedAssignments(),
     staleTime: 30 * 1000,
   });
-}
+};
