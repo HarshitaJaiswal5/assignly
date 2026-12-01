@@ -3,7 +3,9 @@ import { errorMiddleware } from '@middleware/error.middleware.js';
 import { applicationRouter } from '@routes/application.routes.js';
 import assignmentRouter from '@routes/assignment.routes.js';
 import authRouter from '@routes/auth.routes.js';
+import dashboardRouter from '@routes/dashboard.routes.js';
 import locationRouter from '@routes/location.routes.js';
+import profileRouter from '@routes/profile.routes.js';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import crypto from 'crypto';
@@ -29,6 +31,10 @@ app.use("/api/geolocation", locationRouter);
 app.use("/api/assignment", assignmentRouter);
 app.use("/api/application", applicationRouter);
 app.use("/api/auth", authRouter);
+app.use('/api/dashboard', dashboardRouter);
+app.use('/api/profile/', profileRouter);
+
+ 
 
 app.use(errorMiddleware);
 

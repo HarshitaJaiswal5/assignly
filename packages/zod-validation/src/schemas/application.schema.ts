@@ -37,6 +37,33 @@ export const gigApplicationRejectedSchema = z.object({
   reason: z.string().optional(),
 });
 
+export const gigApplicantsParamsSchema = z.object({
+  gigId: z.string().min(1, 'Invalid gig ID'),
+});
+
+export const applicantActionSchema = z.object({
+  gigId: z.string().min(1, 'Gig ID is required'),
+  applicationId: z.string().min(1, 'Application ID is required'),
+});
+
+export const applicantActionSchemaWithUserSchema = z.object({
+  gigId: z.string().min(1, 'Gig ID is required'),
+  applicationId: z.string().min(1, 'Application ID is required'),
+  userId: z.string().min(1, 'Application ID is required'),
+});
+
+export type ApplicantActionSchemaWithUserType = z.infer<
+  typeof applicantActionSchemaWithUserSchema
+>;
+
+export type GigApplicantsType = z.infer<
+  typeof gigApplicantsParamsSchema
+>;
+
+export type ApplicantActionInputType = z.infer<
+  typeof applicantActionSchema
+>;
+
 export type CreateApplicationSchema = z.infer<
   typeof createApplicationSchema
 >;
