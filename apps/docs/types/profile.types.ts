@@ -1,27 +1,43 @@
-export interface ProfileStats {
-  completedGigs: number;
-  rating: number;
-  completionRate: number;
-  assignmentsPosted: number;
+export type KeywordTone =
+  | 'orange'
+  | 'amber'
+  | 'green'
+  | 'purple'
+  | 'blue'
+  | 'pink';
+
+export interface ProfileKeyword {
+  label: string;
+  tone: KeywordTone;
 }
 
-export interface Profile {
+export interface ProfileResponse {
   id: string;
+  userId: string;
 
-  name: string;
-  initials: string;
-  email: string;
-  phone: string;
+  user: {
+    id: string;
+    name: string | null;
+    image: string | null;
+  };
 
-  location: string;
-
-  college: string;
-  program: string;
-  year: string;
-
+  year: number;
+  stream: string | null;
+  campus: string | null;
+  languages: string[];
+  keywords: ProfileKeyword[];
   skills: string[];
 
-  verified: boolean;
+  gigsCompleted: number;
+  onTimePercent: number;
+  averageRating: number;
+  ratedByCount: number;
+  earnedTotal: number;
+}
 
-  stats: ProfileStats;
+export interface UpdateProfileRequest {
+  stream: string | null;
+  campus: string | null;
+  languages: string[];
+  keywords: ProfileKeyword[];
 }
