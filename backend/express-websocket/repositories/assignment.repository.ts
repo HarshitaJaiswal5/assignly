@@ -1,6 +1,12 @@
 import { Prisma, prisma } from '@repo/prisma/db';
-import type { CreateAssignmentParams, GigFilterParams } from '@repo/zod-validation/types';
-import { ApplicationRecord, AssignmentRecord } from '../shared-types/assignment.js';
+import type {
+  CreateAssignmentParams,
+  GigFilterParams,
+} from '@repo/zod-validation/types';
+import {
+  ApplicationRecord,
+  AssignmentRecord,
+} from '../shared-types/assignment.js';
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -28,6 +34,17 @@ const calculateDistance = (
 
   return EARTH_RADIUS_KM * c;
 };
+
+export type CreatedAssignment = Prisma.AssignmentGetPayload<{
+  include: {
+    user: {
+      select: {
+        name: true;
+        emailVerified: true;
+      };
+    };
+  };
+}>;
 
 export const assignmentRepository = {
   getGigs: async (filters: GigFilterParams) => {
@@ -183,14 +200,6 @@ export const assignmentRepository = {
       },
     });
   },
-  getAssignmentsByUserId: async (
-    userId: string
-  ): Promise<AssignmentRecord[]> => {
-    return prisma.assignment.findMany({
-      where: { id : userId },
-      orderBy: { createdAt: 'desc' },
-    });
-  },
 
   getApplicationsByApplicantId: async (
     applicantId: string
@@ -214,10 +223,11 @@ export const assignmentRepository = {
       },
     });
   },
-   createAssignment: async (
+
+  createAssignment: async (
     assignmentData: CreateAssignmentParams,
-    userId: string,
-  ) => {
+    userId: string
+  ): Promise<CreatedAssignment> => {
     return prisma.assignment.create({
       data: {
         title: assignmentData.title,
@@ -231,8 +241,7 @@ export const assignmentRepository = {
         deliveryLongitude: assignmentData.deliveryLongitude,
         descriptionPDF: assignmentData.descriptionPDF ?? null,
         referencePDF: assignmentData.referencePDF ?? null,
-        additionalStationary:
-          assignmentData.additionalStationary ?? [],
+        additionalStationary: assignmentData.additionalStationary ?? [],
         additionalStationaryAmount:
           assignmentData.additionalStationaryAmount ?? 0,
         postedBy: userId,
@@ -246,5 +255,44 @@ export const assignmentRepository = {
         },
       },
     });
-},
-}
+  },
+
+  getAssignmentsByUserId: (userId: string) =>
+    prisma.assignment.findMany({
+      where: {
+        postedBy: userId,
+      },
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        title: true,
+        category: true, // requires `category` on Assignment (see notes)
+        status: true,
+        amount: true,
+        deliveryDate: true,
+        createdAt: true,
+        _count: { select: { application: true } },
+        application: {
+          orderBy: { createdAt: 'desc' },
+          take: 3,
+          select: {
+            user: { select: { id: true, name: true } },
+          },
+        },
+      },
+  }),
+
+  getAcceptedTimes: (userId: string) =>
+    prisma.application.findMany({
+      where: {
+        status: 'ACCEPTED',
+        assignment: {
+          is: {
+            postedBy: userId,
+            status: 'ASSIGNED',
+          },
+        },
+      },
+      select: { gigId: true, updatedAt: true },
+  }),
+};
