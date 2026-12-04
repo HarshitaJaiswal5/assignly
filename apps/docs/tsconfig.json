@@ -11,6 +11,7 @@
       "@/providers/*": ["./providers/*"],
       "@/services/*": ["./services/*"],
       "@/hooks/*": ["./hooks/*"],
+      "@/utils/*": ["./utils/*"],
       "@/lib/*": ["./lib/*"],
       "@repo/ui/*": ["../../packages/ui/src/components/*"]
     },

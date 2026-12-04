@@ -35,5 +35,10 @@ export const gigDetailsSchema = z.object({
   id: z.string().trim().min(1),
 });
 
+export const postedGigsQuerySchema = z.object({
+  status: z.enum(['ALL', 'OPEN', 'ASSIGNED', 'SUBMITTED']).default('ALL'),
+});
+
 export type GigDetailsSchema = z.infer<typeof gigDetailsSchema>;
 export type GigFilterParams = z.infer<typeof gigFilterSchema>;
+export type PostedGigsQueryType = z.infer<typeof postedGigsQuerySchema>;

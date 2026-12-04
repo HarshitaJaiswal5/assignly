@@ -15,7 +15,7 @@
       "@middleware/*": ["./middleware/*"],
       "@schemas/*": ["./middleware/schemas/*"],
       "@utils/*": ["./utils/*"],
-      "@shared-types/*": ["./types/*"],
+      "@shared-types/*": ["./shared-types/*"],
       "@helper/*": ["./helper/*"],
       "@email/*": ["./email/*"],
       "@routes/*": ["./routes/*"],

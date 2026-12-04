@@ -8,6 +8,7 @@ model User {
   sessions      Session[]
   assignment    Assignment[]
   application   Application[]
+  profile Profile?
 
   @@map("users")
 }
