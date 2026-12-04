@@ -1,4 +1,3 @@
-
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +7,9 @@ import { applicationService } from '@services/application.services.js';
 import { WebSocketServer } from '@wss/server/server.js';
 
 export function serverExpress() {
-  const port = Number(env.HTTP_SERVER_PORT) || 8080;
+  const port = Number(
+    process.env.PORT || env.HTTP_SERVER_PORT || 8080
+  );
 
   const httpServer = createServer(app);
   const webSocketServer = new WebSocketServer(httpServer);
@@ -17,8 +18,8 @@ export function serverExpress() {
     webSocketServer.getNotificationService(),
   );
 
-  httpServer.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+  httpServer.listen(port, '0.0.0.0', () => {
+    console.log(`Server is running on port ${port}`);
   });
 
   return { httpServer, webSocketServer };
