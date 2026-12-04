@@ -9,14 +9,8 @@ export class ApiClient {
   private readonly client: AxiosInstance;
 
   constructor() {
-    const baseUrl = process.env.NEXT_PUBLIC_API_URL;
-
-    if (!baseUrl) {
-      throw new Error('NEXT_PUBLIC_API_URL is not configured');
-    }
-
     this.client = axios.create({
-      baseURL: `${baseUrl}/api`,
+      baseURL: '/backend',
       withCredentials: true,
       timeout: 10_000,
       headers: {
