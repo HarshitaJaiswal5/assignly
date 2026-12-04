@@ -6,6 +6,7 @@ import {
   CreateAssignmentPayload,
   CreateAssignmentResponse,
 } from '@/types/uploadAssignments.types';
+import { PostedFilter, PostedGigsData, PostedGigsResponse } from '@/types/postedGigs.types';
 
 export class GigApiService {
   public async getGigs(
@@ -43,14 +44,14 @@ export class GigApiService {
     return response.data;
   }
 
-  public async getPostedAssignments(): Promise<
-    MyAssignments.PostedAssignment[]
+  public async getPostedAssignments(status: PostedFilter = "ALL"): Promise<
+    PostedGigsData
   > {
     const response =
-      await apiClient.get<MyAssignments.PostedAssignmentResponse>(
-        '/assignment/my/posted'
+      await apiClient.get<PostedGigsResponse>(
+        '/assignment/my/posted',
+        { params: { status } }
       );
-
     return response.data;
   }
 

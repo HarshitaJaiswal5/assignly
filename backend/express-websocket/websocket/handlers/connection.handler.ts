@@ -1,4 +1,4 @@
-import type { AuthenticatedSocket } from '@shared-types/socket.types.js';
+import type { AuthenticatedSocket } from '../../shared-types/socket.types.js';
 
 export class ConnectionHandler {
   public handleConnection(socket: AuthenticatedSocket): void {

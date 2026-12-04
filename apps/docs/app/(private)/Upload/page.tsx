@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import UploadGigForm from '@/components/UploadGigForm/UploadGigForm';
+import { UploadGigForm } from '@/components/UploadGigForm/UploadGigForm';
 import type {
   CreateAssignmentPayload,
   UploadAssignmentFiles,

@@ -3,7 +3,7 @@ import type { Server as HttpServer } from 'node:http';
 import { Server } from 'socket.io';
 
 import { env } from '@config/env.js';
-import type { AuthenticatedSocket } from '@shared-types/socket.types.js';
+import type { AuthenticatedSocket } from '../../shared-types/socket.types.js';
 import { ConnectionHandler } from '@wss/handlers/connection.handler.js';
 import { socketAuth } from '@wss/middleware/auth.middleware.js';
 import { ApplicationNotificationService } from '@wss/services/notification.services.js';

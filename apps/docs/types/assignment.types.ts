@@ -1,5 +1,15 @@
 export namespace Assignment {
-  
+  export enum GigCategory {
+    DSA = 'DSA',
+    WEB_DEV = 'Web Dev',
+    JAVA = 'Java',
+    PYTHON = 'Python',
+    DATABASE = 'Database',
+    DESIGN = 'Design',
+    WRITING = 'Writing',
+    OTHERS = 'Others',
+  }
+
   export type AssignmentStatus =
     | 'OPEN'
     | 'ASSIGNED'
@@ -11,22 +21,20 @@ export namespace Assignment {
   export interface TrackAssignment {
     id: string;
     title: string;
-    description: string;
-    category?: string;
+    category: GigCategory;
+
     user: {
       name: string;
-      emailVerified: boolean;
+      avatar: boolean;
     };
+
     amount: number;
-    distance?: number;
     deliveryDate: string;
-    deliveryAddress: string;
-    status: AssignmentStatus;
-    subject: string[];
-    postedAt: string;
+
+    applicantsCount: number;
   }
 
- export interface AssignmentDetails extends TrackAssignment {
+  export interface AssignmentDetails extends TrackAssignment {
     instructions: string;
     referencePdf: string | null;
     additionalStationaryAmount: number;

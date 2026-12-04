@@ -15,8 +15,8 @@ model Assignment {
 
     deliveryDate      DateTime
     deliveryAddress   String
-    deliveryLatitude  Decimal
-    deliveryLongitude Decimal
+    deliveryLatitude  Decimal?
+    deliveryLongitude Decimal?
 
     additionalStationaryAmount Int?
     additionalStationary       String[] @default([])

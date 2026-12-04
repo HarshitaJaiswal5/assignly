@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-
 import {
   ArrowRight,
   Check,
@@ -18,7 +17,6 @@ import {
   Sparkles,
   type LucideIcon,
 } from 'lucide-react';
-
 import { useActiveWork } from '@/hooks/application/getApplicants';
 import type { Application } from '@/types/application.types';
 import PageLoader from '@/components/PageLoader/PageLoader';

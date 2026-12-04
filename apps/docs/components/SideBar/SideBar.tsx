@@ -28,11 +28,9 @@ const navigation: NavItem[] = [
   { label: 'Dashboard', icon: Home, href: '/Dashboard' },
   { label: 'Explore gigs', icon: Compass, href: '/Explore' },
   { label: 'Post a gig', icon: CirclePlus, href: '/Upload' },
-  { label: 'Applicants', icon: Users, href: '/Applicants' },
-  { label: 'My applications', icon: Send, href: '/Applications' },
-  { label: 'Active work', icon: Laptop, href: '/ActiveWork' },
+  { label: 'My Assignments', icon: Users, href: '/MyAssignments' },  { label: 'Active work', icon: Laptop, href: '/ActiveWork' },
   { label: 'Notifications', icon: Bell, href: '/Notifications', badge: 3 },
-  { label: 'Profile', icon: User, href: '/Profile' },
+  { label: 'Profile', icon: User, href: '/MyProfile' },
 ];
 
 type SidebarProps = {

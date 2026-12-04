@@ -2,7 +2,7 @@ import type { Socket } from 'socket.io';
 import { parseCookie } from 'cookie';
 
 import { AuthService } from '@repo/auth-service';
-import type { AuthenticatedSocket } from '@shared-types/socket.types.js';
+import type { AuthenticatedSocket } from '../../shared-types/socket.types.js';
 
 const authService = new AuthService();
 

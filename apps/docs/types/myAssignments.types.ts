@@ -1,16 +1,11 @@
-import { DateTime } from "next-auth/providers/kakao";
+import { DateTime } from 'next-auth/providers/kakao';
 
 export namespace MyAssignments {
   // -----------------------------
   // Common
   // -----------------------------
 
-  export type Status =
-    | 'pending'
-    | 'accepted'
-    | 'submitted'
-    | 'completed'
-    | 'failed';
+  export type Status = 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
   export type AssignmentTab = 'requested' | 'posted';
 
@@ -30,16 +25,21 @@ export namespace MyAssignments {
 
   export interface RequestedAssignment {
     id: string;
+    applicationId: string;
+
+    // Gig details
     title: string;
     category: string;
     description: string;
-
     payment: number;
-
     due: string;
-
     location: string;
 
+    // Application details
+    applicationStatus: Status;
+    appliedAt: string;
+
+    // Actual gig status
     status: Status;
 
     assignedTo?: {
@@ -78,7 +78,7 @@ export namespace MyAssignments {
 
     status: Status;
 
-    applicants: Applicant[];
+    applicantCount: number;
 
     selectedApplicantId?: number;
   }

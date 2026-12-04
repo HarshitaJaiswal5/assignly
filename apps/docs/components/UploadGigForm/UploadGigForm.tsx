@@ -369,7 +369,7 @@ export interface UploadAssignmentFormProps {
 
 /* ---------- Page ---------- */
 
-export default function UploadGigForm({
+export function UploadGigForm({
   onSubmit,
   onCancel,
   isSubmitting = false,
