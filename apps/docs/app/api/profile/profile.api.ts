@@ -1,7 +1,6 @@
 import { apiClient } from '@/lib/api/ApiClient';
-import { ApiResponse } from '@/types/applicants.types';
-
 import type {
+  ProfileApiResponse,
   ProfileResponse,
   UpdateProfileRequest,
 } from '@/types/profile.types';
@@ -9,7 +8,7 @@ import type {
 
 export class ProfileApiService {
   public async getMyProfile(): Promise<ProfileResponse> {
-    const response = await apiClient.get<ApiResponse<ProfileResponse>>(
+    const response = await apiClient.get<ProfileApiResponse>(
       '/profile/me'
     );
 
@@ -19,7 +18,7 @@ export class ProfileApiService {
   public async updateMyProfile(
     data: UpdateProfileRequest
   ): Promise<ProfileResponse> {
-    const response = await apiClient.patch<ApiResponse<ProfileResponse>>(
+    const response = await apiClient.patch<ProfileApiResponse>(
       '/profile/me',
       data
     );

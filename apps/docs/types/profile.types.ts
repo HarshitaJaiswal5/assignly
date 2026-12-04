@@ -41,3 +41,33 @@ export interface UpdateProfileRequest {
   languages: string[];
   keywords: ProfileKeyword[];
 }
+
+export interface ProfileApiResponse {
+  success: boolean;
+  message: string;
+  data: ProfileResponse;
+}
+
+export interface ProfileStats {
+  completedGigs: number;
+  rating: number;
+  completionRate: number;
+  assignmentsPosted: number;
+}
+
+export interface Profile {
+  initials: string;
+  name: string;
+  verified: boolean;
+
+  email: string;
+  phone: string;
+  location: string;
+
+  college: string;
+  program: string;
+  year: string;
+  skills: string[];
+
+  stats: ProfileStats;
+}
