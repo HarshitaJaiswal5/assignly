@@ -42,6 +42,21 @@
         "HTTP_SERVER_PORT"
       ]
     },
+    "@repo/auth-service#build": {
+  "dependsOn": ["^build"],
+  "outputs": ["JS/**"]
+},
+"@repo/express#build": {
+  "dependsOn": ["^build"],
+  "inputs": ["$TURBO_DEFAULT$", ".env*"],
+  "outputs": ["JS/**"],
+  "env": [
+    "CLIENT_ORIGIN",
+    "HTTP_SERVER_PORT",
+    "DATABASE_URL",
+    "DIRECT_URL"
+  ]
+},
     "lint": {
       "dependsOn": ["^lint"]
     },

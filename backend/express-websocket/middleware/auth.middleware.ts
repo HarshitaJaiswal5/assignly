@@ -1,9 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 
-import {
-  AuthService,
-  type AuthenticatedUser,
-} from '@repo/auth-service';
+import { AuthService, type AuthenticatedUser } from '@repo/auth-service';
 
 import { UnauthorizedError } from '@utils/ApiError.js';
 
@@ -16,7 +13,7 @@ const authService = new AuthService();
 export const requireAuth = async (
   req: Request,
   _res: Response,
-  next: NextFunction,
+  next: NextFunction
 ): Promise<void> => {
   try {
     const sessionToken =
@@ -26,7 +23,9 @@ export const requireAuth = async (
     if (!sessionToken) {
       throw new UnauthorizedError('Authentication required');
     }
-
+    console.log('Request origin:', req.headers.origin);
+    console.log('Cookie names:', Object.keys(req.cookies ?? {}));
+    console.log('Session token available:', Boolean(sessionToken));
     const user = await authService.getAuthenticatedUser(sessionToken);
 
     if (!user) {
