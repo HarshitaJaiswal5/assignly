@@ -35,7 +35,7 @@ model Assignment {
 enum AssignmentStatus {
     OPEN
     ASSIGNED
-    SUBMITTED
+    COMPLETED
     CANCELLED
 }
 

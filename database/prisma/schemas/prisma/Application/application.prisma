@@ -2,22 +2,36 @@ model Application {
     id              String            @id @default(uuid())
     gigId           String
     applicantId     String
-    negotiatedPrice Int @default(0)
+    negotiatedPrice Int               @default(0)
     status          ApplicationStatus @default(PENDING)
-    createdAt       DateTime          @default(now())
-    updatedAt       DateTime          @updatedAt
-    acceptedAt      DateTime?
-    submittedAt     DateTime?
+
+    proofKey          String?
+    proofNote          String?
+    proofSharedAt      DateTime?
+    readyForHandoverAt DateTime?
+    submittedAt        DateTime?
+
+    acceptedAt DateTime?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 
     assignment Assignment @relation(fields: [gigId], references: [id], onDelete: Cascade)
     user       User       @relation(fields: [applicantId], references: [id], onDelete: Cascade)
 
     @@unique([gigId, applicantId])
     @@index([gigId])
+    @@index([applicantId])
+    @@map("applications")
 }
 
 enum ApplicationStatus {
     PENDING
     ACCEPTED
     REJECTED
+    PROOF_SHARED
+    READY_FOR_HANDOVER
+    COMPLETED
+    DISPUTED
+    CANCELLED
 }
